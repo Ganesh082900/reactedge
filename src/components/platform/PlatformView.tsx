@@ -39,7 +39,7 @@ function CardBack() {
                             <path d="M16 16L184 284M184 16L16 284" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
                             <circle cx="100" cy="150" r="44" fill="#0B2FE3" stroke="#FFFFFF" strokeWidth="2.5" />
                             <circle cx="100" cy="150" r="36" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" />
-                            <text x="100" y="162" fontFamily="'Plus Jakarta Sans', sans-serif" fontSize="28" fontWeight="900" fill="#FFFFFF" textAnchor="middle">R</text>
+                            <text x="100" y="162" fontFamily="'IBM Plex Sans', sans-serif" fontSize="28" fontWeight="900" fill="#FFFFFF" textAnchor="middle">R</text>
                             <circle cx="28" cy="28" r="6" fill="#FFFFFF" />
                             <circle cx="172" cy="28" r="6" fill="#FFFFFF" />
                             <circle cx="28" cy="272" r="6" fill="#FFFFFF" />
@@ -136,9 +136,6 @@ export default function PlatformView() {
         <div ref={rootRef} className="platform-page">
             <section className={`heroPlatform${loaded ? " is-loaded" : ""}`}>
                 <div className="hero-left">
-                    <p className="hero-static split-text-container">
-                        <Words text={hero.eyebrow} className="split-text-word" />
-                    </p>
                     <h1 className="hero-tagline">
                         <span className="hero-tagline-static">{hero.text}</span>
                         <span className="hero-rotating">
@@ -176,7 +173,7 @@ export default function PlatformView() {
             <section className="key-features playing-card-section" id="cyber-ew">
                 <div className="features-header">
                     <div className="features-header-left">
-                        <span className="features-eyebrow">AREA OF EXPERTISE</span>
+                        <span className="features-eyebrow">KEY FEATURES</span>
                         <h2 className="features-title">
                             <Words text={`${titleTop}\nof ${titleBottom}`} className="features-word" step={0.03} />
                         </h2>

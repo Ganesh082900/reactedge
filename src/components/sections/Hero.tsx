@@ -104,12 +104,9 @@ export default function Hero() {
                                 data-animate
                                 className="text-6xl sm:text-8xl md:text-9xl lg:text-[9rem] xl:text-[11rem] 2xl:text-[13rem] font-bold uppercase leading-[0.9] tracking-[-0.04em] fade-up"
                             >
-                                <span className="block">Stay</span>
-                                <span className="block">Ahead</span>
-                                <span className="block">
-                                    of <span className="text-shift-orange">Every</span>
-                                </span>
-                                <span className="block text-shift-orange">Threat.</span>
+                                {HERO.titleLines.map((line, i) => (
+                                    <span key={line} className={`block${i === HERO.titleLines.length - 1 ? " text-shift-orange" : ""}`}>{line}</span>
+                                ))}
                             </h1>
                         </div>
 

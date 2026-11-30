@@ -2,7 +2,7 @@
   --color-deep-azure: #166FB4;
   --color-signal-orange: #F07F22;
   --prem: calc(10 * 100vw / 1440);
-  font-family: 'Plus Jakarta Sans', var(--font-inter), sans-serif;
+  font-family: var(--font-plex-sans), 'IBM Plex Sans', sans-serif;
   background: #FFFFFF;
   color: #4F4E51;
   overflow-x: clip;
@@ -30,7 +30,7 @@
   /* Previous white color & shadow: color: #FFFFFF; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.18); */
   color: #000000;
   text-align: center;
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   letter-spacing: -0.035em;
   line-height: 1.05;
   margin: 0 auto;
@@ -121,7 +121,7 @@
   align-items: center;
   justify-content: center;
   gap: calc(0.8 * var(--prem));
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: calc(1.25 * var(--prem));
   color: #64748b;
   margin-bottom: calc(2.2 * var(--prem));
@@ -161,7 +161,7 @@
 }
 
 .insights-page .heroArticle-date {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: calc(1.25 * var(--prem));
   font-weight: 600;
   color: var(--color-signal-orange, #F07F22);
@@ -294,7 +294,7 @@
 /* Caption text below the card matching screenshot */
 .insights-page .article-project-caption {
   margin-top: calc(2.6 * var(--prem));
-  font-family: 'Plus Jakarta Sans', var(--font-inter), sans-serif;
+  font-family: var(--font-plex-sans), 'IBM Plex Sans', sans-serif;
   font-size: calc(2.1 * var(--prem));
   line-height: 1.45;
   color: #1e1e1e;

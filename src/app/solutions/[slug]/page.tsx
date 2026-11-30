@@ -2,16 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SOLUTIONS_SECTION } from "@/content/site";
+import { SOLUTION_PAGES } from "@/content/solutions";
 import { generateSEO } from "@/lib/seo";
+import AnimatedHeading from "@/components/atoms/AnimatedHeading";
+import Reveal from "@/components/atoms/Reveal";
 
 const solutions = SOLUTIONS_SECTION.cards;
-
-const solutionImages: Record<string, string> = {
-    "critical-infrastructure": "/images/solutions/critical-infrastructure.svg",
-    "ot-cyber-security": "/images/solutions/ot-cyber-security.svg",
-    "national-security": "/images/solutions/national-security.svg",
-    "advanced-technologies": "/images/solutions/advanced-technologies.svg",
-};
+const mono = "font-mono text-[11px] uppercase tracking-wider";
 
 export function generateStaticParams() {
     return solutions.map((s) => ({ slug: s.slug }));
@@ -21,53 +18,117 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const solution = solutions.find((s) => s.slug === slug);
     return solution
-        ? generateSEO({ title: solution.title, description: solution.desc, url: `/solutions/${slug}` })
+        ? generateSEO({ title: solution.title, description: solution.detail, url: `/solutions/${slug}` })
         : {};
 }
 
 export default async function SolutionPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const solution = solutions.find((s) => s.slug === slug);
-    if (!solution) notFound();
-    const image = solutionImages[slug];
+    const page = SOLUTION_PAGES[slug];
+    if (!solution || !page) notFound();
 
     return (
-        <section className="min-h-screen bg-[#EDEDED] text-[#0A0F1C] flex items-center">
-            <style>{`
-                @keyframes sol-from-top { from { opacity: 0; transform: translateY(-80px); } to { opacity: 1; transform: none; } }
-                @keyframes sol-from-bottom { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
-                @keyframes sol-from-left { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: none; } }
-                .sol-img { animation: sol-from-top 1s cubic-bezier(.22,1,.36,1) both; }
-                .sol-text > * { will-change: transform, opacity; animation: sol-from-left 1s cubic-bezier(.22,1,.36,1) both; }
-                .sol-text > *:nth-child(1) { animation-delay: .7s; }
-                .sol-text > *:nth-child(2) { animation-delay: .85s; }
-                .sol-text > *:nth-child(3) { animation-delay: 1s; }
-                .sol-text > .sol-btns { animation-name: sol-from-bottom; animation-delay: 1.3s; }
-                @media (prefers-reduced-motion: reduce) { .sol-img, .sol-text > * { will-change: transform, opacity; animation: none; } }
-            `}</style>
-            <div className={`max-w-[1280px] mx-auto w-full px-6 pt-40 pb-24 ${image ? "grid lg:grid-cols-2 gap-12 items-center overflow-hidden" : ""}`}>
-                {image && (
-                    <div className="sol-img lg:order-2">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={image} alt={solution.title} width={800} height={600} fetchPriority="high" className="w-full h-auto" />
+        <div className="bg-shift-white text-shift-dark">
+            {/* HERO */}
+            <section className="relative min-h-screen bg-shift-blue text-shift-white px-6 md:px-8 pt-40 pb-28 flex flex-col justify-between">
+                <Reveal from="right" delay={0.5} className="md:absolute md:top-36 md:right-8 w-full md:w-[360px] bg-shift-orange text-shift-dark p-8 space-y-6">
+                    <h2 className="text-2xl leading-tight font-medium tracking-tight">{page.headline}</h2>
+                    <p className={`${mono} leading-relaxed`}>{page.intro}</p>
+                    <div className="flex flex-wrap gap-3">
+                        <Link href="/contact" className={`${mono} rounded-full bg-shift-dark text-shift-white px-5 py-3`}>
+                            {page.primaryCta}
+                        </Link>
+                        <Link href="/platform" className={`${mono} rounded-full border border-shift-dark px-5 py-3`}>
+                            Explore the platform
+                        </Link>
                     </div>
-                )}
-                <div className="sol-text">
-                <p className="font-mono text-xs tracking-[0.2em] uppercase opacity-60 mb-6">Solutions</p>
-                <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[0.95] max-w-4xl">
-                    {solution.title}
-                </h1>
-                <p className="mt-10 max-w-2xl text-lg md:text-xl leading-relaxed">{solution.desc}</p>
-                <div className="sol-btns mt-12 flex flex-wrap gap-4">
-                    <Link href="/contact" className="px-10 py-4 rounded-full bg-shift-blue text-white text-xs font-mono tracking-[0.15em] uppercase hover:bg-shift-orange transition-colors">
-                        Get in touch
-                    </Link>
-                    <Link href="/platform" className="px-10 py-4 rounded-full border-2 border-shift-blue text-shift-blue text-xs font-mono tracking-[0.15em] uppercase hover:bg-shift-blue hover:text-white transition-colors">
-                        Explore the platform
-                    </Link>
+                </Reveal>
+                <AnimatedHeading as="h1" mode="lines" delay={0.2} text={slug === "incident-readiness" ? ["Incident", "Readiness."] : slug === "ot-assessment" ? ["OT", "Assessment."] : page.title} className="text-[clamp(56px,11vw,190px)] font-medium leading-[1] tracking-[-0.04em] mt-auto" />
+            </section>
+
+            {/* FACT STRIP */}
+            <section className="grid grid-cols-1 md:grid-cols-[2fr_1fr] min-h-[60vh]">
+                <div className="bg-shift-ice p-8 md:p-12 flex items-end">
+                    <dl className="grid sm:grid-cols-3 gap-8 w-full">
+                        {page.facts.map((f, i) => (
+                            <Reveal key={f.label} from="up" delay={i * 0.12}>
+                                <dt className={`${mono} opacity-60 mb-2`}>{f.label}</dt>
+                                <dd className="text-xl leading-snug text-shift-dark">{f.value}</dd>
+                            </Reveal>
+                        ))}
+                    </dl>
                 </div>
+                <div className="bg-shift-gray text-shift-white p-8 md:p-12">
+                    <p className={`${mono} mb-6`}>The problem</p>
+                    <AnimatedHeading as="p" text={page.problemTitle} className="text-3xl leading-tight tracking-tight font-medium" />
                 </div>
-            </div>
-        </section>
+            </section>
+
+            {/* PROBLEMS */}
+            <section className="px-6 md:px-8 py-24 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-shift-dark/15">
+                {page.problems.map((p, i) => (
+                    <Reveal key={p.title} from="up" delay={i * 0.12} className="bg-shift-white p-8 min-h-[260px] flex flex-col justify-between">
+                        <h3 className="text-2xl leading-tight text-shift-dark tracking-tight">{p.title}</h3>
+                        <p className={`${mono} leading-relaxed`}>{p.text}</p>
+                    </Reveal>
+                ))}
+            </section>
+
+            {/* CAPABILITIES */}
+            <section className="px-6 md:px-8 py-24">
+                <AnimatedHeading text="Capabilities." mode="words" className="text-[clamp(40px,7vw,110px)] font-medium tracking-[-0.04em] leading-none mb-16 text-shift-dark" />
+                <ul className="border-t border-shift-dark/20">
+                    {page.capabilities.map((c, i) => (
+                        <Reveal as="li" key={c.title} from="left" className="grid md:grid-cols-[80px_1fr_1.2fr] gap-4 md:gap-8 py-8 border-b border-shift-dark/20">
+                            <span className={mono}>{String(i + 1).padStart(2, "0")}</span>
+                            <h3 className="text-2xl md:text-3xl leading-tight text-shift-dark tracking-tight">{c.title}</h3>
+                            <p className={`${mono} leading-relaxed`}>{c.text}</p>
+                        </Reveal>
+                    ))}
+                </ul>
+            </section>
+
+            {/* HOW IT RUNS */}
+            <section className="px-6 md:px-8 pb-24">
+                <AnimatedHeading text="How an engagement runs." mode="words" className="text-[clamp(32px,5vw,80px)] font-medium tracking-[-0.04em] leading-none mb-12 text-shift-dark" />
+                <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-shift-dark/15">
+                    {page.steps.map((s, i) => (
+                        <Reveal key={s.title} from="scale" delay={i * 0.1} className="bg-shift-ice p-6 min-h-[240px] flex flex-col justify-between">
+                            <span className={mono}>{String(i + 1).padStart(2, "0")} /{String(page.steps.length).padStart(2, "0")}</span>
+                            <div>
+                                <h3 className="text-2xl text-shift-dark mb-3">{s.title}</h3>
+                                <p className={`${mono} leading-relaxed`}>{s.text}</p>
+                            </div>
+                        </Reveal>
+                    ))}
+                </div>
+                <div className="mt-12 flex flex-wrap items-center gap-3">
+                    <span className={`${mono} mr-2`}>Mapped to</span>
+                    {page.mappedTo.map((m) => (
+                        <span key={m} className={`${mono} border border-shift-dark/40 rounded-full px-4 py-2`}>{m}</span>
+                    ))}
+                </div>
+            </section>
+
+            {/* RESOURCES */}
+            <section className="px-6 md:px-8 pb-24">
+                <AnimatedHeading text="Resources." mode="words" className="text-[clamp(32px,5vw,80px)] font-medium tracking-[-0.04em] leading-none mb-12 text-shift-dark" />
+                <div className="grid md:grid-cols-3 gap-6">
+                    {page.resources.map((r, i) => (
+                        <Reveal key={r.title} from="up" delay={i * 0.15}>
+                        <Link href="/insights" className="h-full group bg-shift-blue text-shift-white p-8 min-h-[280px] flex flex-col justify-between hover:bg-shift-orange transition-colors">
+                            <span className={mono}>{r.tag}</span>
+                            <div>
+                                <h3 className="text-2xl leading-tight tracking-tight mb-4">{r.title}</h3>
+                                <span className={mono}>Read more &rarr;</span>
+                            </div>
+                        </Link>
+                        </Reveal>
+                    ))}
+                </div>
+            </section>
+
+        </div>
     );
 }

@@ -1,105 +1,128 @@
-// Single source of truth for copy scraped from https://reactedge-rosy.vercel.app/
+// Single source of truth for copy scraped from the ReActEdge Site artifact (https://claude.ai/artifact/1zxAGkjQpB4PVcPmwj9L75)
 
 export type StatusLevel =
-    | "NORMAL"
-    | "GUARDED"
-    | "ATTENTION"
-    | "MED ALERT"
-    | "CRITICAL"
-    | "SECURE";
+    | "REVIEW"
+    | "BASELINED"
+    | "NOMINAL"
+    | "MONITORED"
+    | "SCANNED";
 
 export const STATUS_STYLES: Record<StatusLevel, string> = {
-    NORMAL: "bg-emerald-400",
-    SECURE: "bg-cyan-400",
-    GUARDED: "bg-yellow-300",
-    ATTENTION: "bg-amber-400",
-    "MED ALERT": "bg-orange-500",
-    CRITICAL: "bg-red-500",
+    REVIEW: "bg-orange-500",
+    BASELINED: "bg-cyan-400",
+    NOMINAL: "bg-emerald-400",
+    MONITORED: "bg-yellow-300",
+    SCANNED: "bg-sky-400",
+};
+
+export const COMPANY = {
+    about:
+        "Resilient action at the edge. Founded by an OT engineer. Working for the people who run the plant. ReActEdge was founded by Aravind, an OT and ICS engineer, to answer one question for the operators of power, water and energy systems: if this event is real, what happens to the plant? We assess, protect and prepare industrial control systems, and record every finding against the process it affects. ReActEdge LLC is part of RAE Corp, headquartered in the UAE.",
+};
+
+export const CAREERS = {
+    statement: "Work on the systems that keep the lights on and the water clean.",
+    description:
+        "We are a small team. You will spend time on real plants, talk to the operators who run them, and see your findings change how a site is protected.",
+};
+
+export const CONTACT = {
+    title: "Contact.",
+    statement: "Assessments, SENTINEL demos, compliance work, partnerships or careers.",
+    intro: "Start with your email and we will route you to the right person.",
 };
 
 export const SITE = {
     name: "ReActEdge",
-    tagline: "Resilient Action at Edge",
-    legalName: "ReActEdge, Inc.",
+    tagline: "Resilient action at the edge.",
+    legalName: "ReActEdge LLC. A RAE Corp company.",
     year: 2026,
     contact: {
-        phone: "+1 703 810 3320",
-        email: "info@ReActEdge.io",
-        address: ["1100 Wilson Blvd, Ste 2100", "Rosslyn, VA 22209"],
-        regions: "USA • EMEA • APAC",
+        phone: "[+971 phone]",
+        email: "info@reactedge.com",
+        address: ["[Registered address]", "SHAMS Free Zone, Sharjah, UAE"],
+        regions: "Based in the UAE. Working across the GCC, Central Asia and Europe.",
     },
-    footerTagline: "Forged in America. For America & Global Alliances.",
+    footerTagline: "Privacy Policy · Terms of Use · License Agreement",
     cta: {
-        heading: "Ready to react before threats escalate?",
+        pill: "Get in touch.",
+        heading: "Ready to see what an incident would cost you?",
+        text: "Start with your email and we will route you to the right person.",
     },
 };
 
 export const HERO = {
-    eyebrow: "Real-time protection for the systems that can't afford downtime",
-    titleLines: ["Stay Ahead", "of Every", "Threat."],
+    eyebrow: "Consequence intelligence for every plant, every grid, every pipeline.",
+    titleLines: ["Re/", "Silience."],
     sidebarStatement:
-        "Resilient Action at Edge — Powering real-time threat intelligence for OT, defense, and critical infrastructure.",
+        "ReActEdge assesses and protects the control systems behind power, water and energy. We tie every finding to what it would do to the process, so your engineers and your board read the same risk.",
     ctaLabel: ["Explore", "the platform."],
     ticker: [
         {
-            title: "ReActEdge Launches Advanced RF & Quantum Edge Detection Suite",
-            description:
-                "Proactive threat detection capability delivers early warning of signal spoofing up to 200 nautical miles away with plug-and-play edge deployment.",
+            title: "CORE Assessment",
+            description: "Fixed-scope OT assessments for utilities and industrial sites in the GCC.",
         },
         {
-            title: "ReActEdge Named Leader in Critical OT Infrastructure Protection",
+            title: "CIPHER",
             description:
-                "Analyst firm recognizes ReActEdge leadership in transforming high-rate serial bus telemetry into real-time defense intelligence.",
+                "Our open-source scanner for post-quantum readiness in long-lived OT assets.",
         },
         {
-            title: "ReActEdge Achieves NIAP Certification for Classified Edge Encryption",
-            description:
-                "Validated protection for mission-critical hardware handling classified data at rest in edge combat and industrial environments.",
+            title: "NIS2",
+            description: "OT readiness support for EU operators, run from our Estonia team.",
         },
     ],
     systemStatus: [
-        { label: "01. GPS Integrity", level: "MED ALERT" },
-        { label: "02. Radar Telemetry", level: "NORMAL" },
-        { label: "03. Industrial Engines", level: "NORMAL" },
-        { label: "04. Electrical Bus", level: "GUARDED" },
-        { label: "05. Fuel Sensors", level: "NORMAL" },
-        { label: "06. Electronic Warfare", level: "CRITICAL" },
-        { label: "07. Countermeasures", level: "NORMAL" },
-        { label: "08. Environmental", level: "NORMAL" },
-        { label: "09. Tactical Comms", level: "ATTENTION" },
-        { label: "10. Quantum Data Links", level: "SECURE" },
+        { label: "01. Substation RTU", level: "REVIEW" },
+        { label: "02. PLC network", level: "BASELINED" },
+        { label: "03. SCADA historian", level: "NOMINAL" },
+        { label: "04. Safety instrumented system", level: "NOMINAL" },
+        { label: "05. Remote pump station", level: "BASELINED" },
+        { label: "06. Engineering workstation", level: "NOMINAL" },
+        { label: "07. IT/OT DMZ", level: "MONITORED" },
+        { label: "08. Vendor remote access", level: "MONITORED" },
+        { label: "09. Grid telemetry", level: "NOMINAL" },
+        { label: "10. Crypto posture", level: "SCANNED" },
     ] as { label: string; level: StatusLevel }[],
 };
 
 export const SOLUTIONS_SECTION = {
-    heading: ["Security Solutions", "Built for What's Next"],
+    heading: ["Operational resilience", "solutions."],
     cards: [
         {
-            slug: "ot-cyber-security",
-            short: "OT Cyber Security",
-            title: "Operational Technology (OT) Cyber Security",
-            desc: "Securing operational environments — industrial control systems, manufacturing ecosystems, and energy & utility operations — ensuring continuity, safety, and protection of systems that power real-world operations.",
+            slug: "ot-assessment",
+            short: "OT Assessment",
+            title: "OT Assessment",
+            desc: "Find out what is on your control network and which weaknesses could stop a process. Passive asset inventory, risk and consequence ranking, and architecture and remote access review.",
+            detail:
+                "Know what is on your control network and what it could break. We map every controller, HMI and network path, then rank the weaknesses by what they would do to the process. Capture is passive, so nothing in production changes.",
             image: "radial",
         },
         {
-            slug: "critical-infrastructure",
-            short: "Critical Infrastructure",
-            title: "Critical Infrastructure Protection",
-            desc: "Safeguarding systems that support essential services, including power and energy networks, transportation systems, and communication infrastructure — designed to prevent disruptions that can impact economies and public safety.",
+            slug: "resilience-engineering",
+            short: "Resilience Engineering",
+            title: "Resilience Engineering",
+            desc: "Design security into the plant so an IT compromise does not become an OT outage. Zones and conduits segmentation, hardening and secure remote access, and capital project assurance.",
+            detail:
+                "Keep an IT compromise from becoming an OT outage. We design segmentation, hardening and remote access around how your plant actually runs, and plan every change against your maintenance calendar.",
             image: "sphere",
         },
         {
-            slug: "national-security",
-            short: "National Security",
-            title: "National Security",
-            desc: "Supporting high-security environments including defense systems, naval and maritime operations, and strategic mission-critical national assets — where security failures are not an option.",
+            slug: "incident-readiness",
+            short: "Incident Readiness",
+            title: "Incident Readiness",
+            desc: "Plan and rehearse your response before you need it, with plans written for OT. OT incident response plans, tabletop exercises, and backup and restore testing.",
+            detail:
+                "Rehearse the incident before it happens. We write OT incident plans with your operators, test them in exercises and prove you can restore a controller from backup. Each person knows their part, and the plan still works when the network is down.",
             image: "dots",
         },
         {
-            slug: "advanced-technologies",
-            short: "Advanced Technologies",
-            title: "Advanced Technologies",
-            desc: "Preparing organizations for emerging threat landscapes through AI-driven security environments and quantum-era security readiness — ensuring long-term resilience against next-generation risks.",
+            slug: "compliance",
+            short: "Compliance",
+            title: "Compliance",
+            desc: "Give your regulator evidence taken from the network itself. NCA OTCC and UAE IAS gap work, IEC 62443 and NIS2 readiness, and audit-ready evidence packs.",
+            detail:
+                "Show your regulator evidence taken from the network itself. We assess your OT controls against NCA OTCC, UAE IAS, IEC 62443 or NIS2, map them into one control set, and build the evidence from what is actually running.",
             image: "atom",
         },
     ],
@@ -107,140 +130,113 @@ export const SOLUTIONS_SECTION = {
 
 export const PLATFORM = {
     hero: {
-        eyebrow: "Powered and protected by\nReal-Time Threat Intelligence.",
+        eyebrow: "RE/PLATFORM · SENTINEL",
         text: "Every",
-        rotatingWords: ["System.", "Network.", "Environment."],
-        statement: "Mission-First Mindset, Relentless Innovation, Data-Driven Precision",
+        rotatingWords: ["Plant.", "Grid.", "Pipeline."],
+        statement: "SENTINEL is the consequence layer that sits above OT detection.",
         description:
-            "We're not just protecting today's systems that power economies and defend nations — we're building the resilient security layer for tomorrow's critical infrastructure.",
-        intro: "Built to be proactive, intelligent, and adaptive, our technology equips security, operations, and compliance teams with the infrastructure and analytics to detect threats, anticipate failures, and respond with confidence.",
+            "It watches the control network passively and learns what normal looks like. When something unusual happens, it tells you what it would do to the process: which breaker trips, which pump stops, and which regulation it touches.",
+        intro: "Consequence intelligence for the control systems behind power, water and energy. Power & grid, water & wastewater, oil & gas, industrial.",
     },
-    featuresHeading: "Key Features of the ReActEdge Platform.",
+    featuresHeading: "Key features of SENTINEL.",
     features: [
         {
-            title: "Passive Intake",
+            title: "Passive Capture",
             symbol: "P",
-            cardTitle: "PASSIVE INTAKE",
-            items: [
-                "Zero Operational Disruption",
-                "Optical Diode Isolation",
-                "Unidirectional Telemetry",
-                "Silent Bus Sniffing",
-                "Hardware Tap Resilient",
-            ],
+            cardTitle: "PASSIVE CAPTURE",
+            items: ["Passive capture", "Industrial protocols"],
         },
         {
-            title: "SWaP-C Compact",
-            symbol: "S",
-            cardTitle: "SWaP-C COMPACT",
-            items: [
-                "Ultra Low Power (<15W)",
-                "Rugged Form Factor",
-                "MIL-STD 810H & DO-160",
-                "Thermal Resilient Engine",
-                "Instant Edge Plug-and-Play",
-            ],
+            title: "Behavioural Baseline",
+            symbol: "B",
+            cardTitle: "BEHAVIOURAL BASELINE",
+            items: ["Behavioural baseline", "Consequence mapping"],
         },
         {
-            title: "Full Data Capture",
-            symbol: "C",
-            cardTitle: "FULL DATA CAPTURE",
-            items: [
-                "100% Raw Bus Ingestion",
-                "Lossless High-Speed Ingest",
-                "ARINC 429 & MIL-STD 1553",
-                "Deep Payload Decoding",
-                "Zero Packet Drop Guarantee",
-            ],
+            title: "Reviewed Narration",
+            symbol: "R",
+            cardTitle: "REVIEWED NARRATION",
+            items: ["Reviewed narration", "Evidence packs"],
         },
         {
-            title: "Proactive Defense",
-            symbol: "D",
-            cardTitle: "PROACTIVE DEFENSE",
-            items: [
-                "Real-Time AI Threat Engine",
-                "Sub-Millisecond Alerting",
-                "Autonomous Edge Quarantine",
-                "Zero-Day Anomaly Shield",
-                "Fleetwide Threat Intelligence",
-            ],
+            title: "In-region Deployment",
+            symbol: "I",
+            cardTitle: "IN-REGION DEPLOYMENT",
+            items: ["In-region deployment"],
         },
     ],
     howItWorks: {
         heading: "How it works.",
-        intro: "The ReActEdge platform collects, processes, and analyzes data from your platform to deliver full visibility into cyber threats and maintenance issues – from the edge to the operations center.",
+        intro: "SENTINEL watches the control network passively, learns how each asset normally behaves, and turns every unusual event into a reviewed finding recorded in the Consequence Ledger.",
         steps: [
             {
-                title: "Data Capture",
+                title: "Capture",
                 description:
-                    "ReActEdge hardware connects directly into a platform's serial bus networks to capture mission data during live operations.",
+                    "A passive sensor reads a copy of network traffic from a SPAN port or network tap. It has no path to send anything to your controllers.",
             },
             {
-                title: "Threat Detection",
+                title: "Baseline",
                 description:
-                    "Near real-time anomaly detection alerts operators and ground crews to emerging cyber threats or maintenance risks for immediate awareness and action.",
+                    "SENTINEL learns how each asset, protocol and operator normally behaves, so routine polling stops looking like an alert.",
             },
             {
-                title: "Post-Mission Investigation",
+                title: "Translate",
                 description:
-                    "Post-mission data access equips cyber and maintenance groups with insights for forensic investigation to optimize future platform performance.",
+                    "The consequence engine links an unusual event to the process point it controls and estimates the physical, operational, financial and regulatory result.",
             },
             {
-                title: "Fleet-Wide View",
+                title: "Review",
                 description:
-                    "A unified dashboard provides commanders with full visibility into the status of their fleet to inform operational readiness.",
+                    "An AI model drafts a plain-language summary. An analyst checks it before it reaches operations, executives or a regulator.",
             },
             {
-                title: "Ongoing Updates",
+                title: "Record",
                 description:
-                    "ReActEdge software is continually updated with new detections and capabilities to provide added value over time.",
+                    "The finding becomes an entry in the Consequence Ledger, with an owner, a due date and the evidence attached.",
             },
         ],
     },
     products: [
         {
-            name: "Manifold 4",
-            label: "Manifold 4",
+            name: "Conseq Intel",
+            label: "Conseq Intel",
             image: "/images/platform/manifold-4.png",
-            tagline: "Empower your mission with critical insights.",
+            tagline: "Download the brief (PDF)",
             description:
-                "Manifold 4 is a small and lightweight data collection device that easily slots into all air, ground, and maritime platforms. The Manifold 4 ingests data from up to 4 different serial bus protocols simultaneously with at-rest encryption for bolstered security. Additional capabilities include near real-time alert streaming for platform operators and ground control stations and a ruggedized design to survive harsh environmental conditions.",
+                "The passive sensor. It sits on a SPAN port or tap at site level, decodes industrial protocols and feeds the baseline. Read-only: it cannot send traffic to the control network. Placed per site or per network segment. Runs on-premises, so raw traffic stays at the plant.",
         },
         {
-            name: "Manifold 10",
-            label: "Manifold 10",
+            name: "Consequence Ledger",
+            label: "Consequence Ledger",
             image: "/images/platform/manifold-10.png",
-            tagline: "Maximize your data collection capabilities.",
+            tagline: "Download the brief (PDF)",
             description:
-                "Manifold 10 is a variant of the Manifold 4 designed for commercial aviation to manage higher data capacity. The Manifold 10 ingests data for up to 110 channels for a variety of serial bus protocols, including ARINC 429, ARINC 717, ARINC 664, and gigabit ethernet.",
+                "The record SENTINEL keeps. Each finding is an entry with its asset, the process it affects, the likely consequence, an owner and a due date. Ranked by consequence, with alert volume shown separately. Every entry links to its evidence. Exports for board packs and audits.",
         },
         {
-            name: "Bus Interface Card",
-            label: "ReActEdge BIC",
+            name: "CIPHER",
+            label: "CIPHER",
             image: "/images/platform/bus-interface-card.png",
-            tagline: "Navigate complexity with confidence.",
+            tagline: "Download the brief (PDF)",
             description:
-                "The Bus Interface Card (BIC) inserts into Manifold 4 and Manifold 10 devices to enable full data capture across all serial bus protocols. The BIC is custom designed to deliver full visibility into serial bus activity down to the physical layer to uncover anomalies in bus traffic and indicators of hardwire degradation. The BIC supports data capture on up to 12 channels for a variety of serial bus protocols, including CAN, MIL-STD-1553, and ARINC 429.",
+                "Our open-source scanner. It finds the cryptography your OT assets use and checks whether it will stay safe for the rest of each asset's working life. Flags RSA and ECC keys likely to need post-quantum replacement. Compares crypto shelf-life with asset retirement dates. Source code public for review.",
         },
     ],
     resources: [
         {
-            title: "ReActEdge Announces AS9100 Certification",
+            title: "NCA OTCC-1:2022 for utility operators: what auditors ask to see",
             image: "/images/platform/as9100-certification.png",
-            description:
-                "An internationally recognized standard for quality management designed for the aerospace, defense, and aviation industries",
+            description: "GUIDE · Read more →",
         },
         {
-            title: "ReActEdge Introduces Breakthrough Multi-Protocol Bus Interface Card (BIC) for Modern and Legacy Transportation and Defense Platforms",
+            title: "What to report to the board instead of alert counts",
             video: "/images/platform/bic-announcement.mp4",
-            description:
-                "Instant Data Capture, Device Fingerprinting, and First-of-Its-Kind Malformed Message Detection and Capture Enable Unmatched Diagnostic Capabilities for Cybersecurity and Maintenance Teams",
+            description: "PERSPECTIVE · Read more →",
         },
         {
-            title: "ReActEdge Announces Manifold 10 for Defense and Commercial Aircraft",
+            title: "Post-quantum readiness for assets that run until 2045",
             image: "/images/platform/manifold-10-announcement.png",
-            description:
-                "Progress Toward FAA Certification to Equip Operators and Maintainers of Bombardier and Boeing Aircraft with Real-Time Insights Derived from Onboard Serial Data",
+            description: "RESEARCH · Read more →",
         },
     ],
 };
@@ -262,48 +258,48 @@ export interface Insight {
 }
 
 const ARTICLE_BODY: InsightBody = {
-    dateline: "ARLINGTON, VA — February 23, 2026",
+    dateline: "By Aravind, Founder · 8 min read · Compliance · Saudi Arabia · Power and water",
     subtitle:
-        "Security Platform Integrates with Monitoring Networks to Deliver Real-Time Threat Data for Enhanced Operational Resilience",
+        "OTCC sits on top of the Essential Cybersecurity Controls. Here is how the two fit, and the evidence that usually goes missing.",
     paragraphs: [
-        "ReActEdge, the end-to-end security platform for operational technology, critical infrastructure, and national security systems, today announced its role as a key partner in modernizing real-time threat monitoring across mission-critical networks.",
-        "Within this initiative, ReActEdge's platform collects and analyzes threat signals from critical systems, operating agnostically across environments and communication protocols. This data flows through monitoring networks to situational awareness dashboards, giving operators real-time visibility into risk and readiness.",
-        "ReActEdge integrated its detection capability into network monitoring frameworks in a matter of weeks, enabling live demonstrations during recent operational exercises.",
+        "Saudi Arabia's National Cybersecurity Authority published the Operational Technology Cybersecurity Controls, OTCC-1:2022, as an extension of its Essential Cybersecurity Controls. If your organisation runs industrial control systems, OTCC adds requirements on top of ECC, so ECC still applies.",
+        "Where OTCC fits. NCA's methodology annex is explicit about the order: comply with ECC-1:2018 first, then with the additional OTCC controls. Many OTCC controls open with \"in addition to\" an ECC control, so an OT gap assessment that ignores your ECC position will miss half the picture.",
+        "How the controls are organised. OTCC groups its controls into four main domains, including governance, defence and resilience, with 47 main controls and 122 subcontrols. Each control and subcontrol carries a level, so the requirements that apply to a site depend on how critical that facility is.",
+        "Evidence that usually goes missing. An OT asset inventory that matches what is actually on the network, not the original design drawings. Network diagrams that show where IT ends, where OT begins and what crosses between them. Records of every vendor remote access session, with who approved it. A dated record of the last time PLC logic and HMI projects were restored from backup. Change records showing cybersecurity was considered before a control system change went live.",
+        "A sensible order of work. Confirm your ECC position and which OTCC level applies to each site. Build the OT asset inventory from observed traffic. Give each OTCC control a named owner, including owners in operations. Close the gaps with the biggest operational consequence first. Collect evidence as you go, so the audit pack is ready before the audit. NCA also publishes an OTCC assessment and compliance tool on its website, which is a sensible starting point for a self-check.",
+        "Sources. NCA, Operational Technology Cybersecurity Controls (OTCC-1:2022), nca.gov.sa/otcc_en.pdf. NCA, OTCC Methodology and Mapping Annex, nca.gov.sa. NCA, OTCC page and assessment tool, nca.gov.sa/en/regulatory-documents/controls-list/otcc/.",
     ],
     quotes: [
         {
-            text: "This partnership reflects our shared commitment to protecting the systems that power our economy and national security, at pace and at scale. Our platform was built to provide unprecedented visibility into operational and infrastructure risk, and we're proud to work alongside trusted partners to deliver this capability where it matters most.",
-            author: "Toby Magsig, President and Interim CEO of ReActEdge",
+            text: "Auditors ask for records. A \"yes\" on a questionnaire with no record behind it is not evidence.",
+            author: "Aravind, Founder",
         },
         {
-            text: "ReActEdge brings deep expertise in real-time operational monitoring. What this partnership does is make that data usable quickly and at the edge. Their threat insights flow directly into our platform to inform response decisions in the field.",
-            author: "Tom Keane, Senior Vice President",
+            text: "Need to know where your sites stand against OTCC? Talk to our compliance team.",
+            author: "ReActEdge",
         },
     ],
-    about: "ReActEdge is a security solutions brand built to protect businesses and mission-critical systems across operational technology, national defense, critical infrastructure, and advanced AI and quantum environments. As threats grow more complex and interconnected, traditional security reacts too late — ReActEdge is built to change that. We focus on real-time threat detection and rapid response, helping organizations identify vulnerabilities early and act decisively before they escalate into serious breaches. Our solutions are proactive, intelligent, and adaptive, constantly monitoring environments and responding at the exact moment risk appears. Today, organizations across defense, infrastructure, and critical industries rely on ReActEdge for speed, precision, and trust — because in cybersecurity, how quickly you react makes all the difference.",
+    about: COMPANY.about,
     related: [
-        { title: "ReActEdge Defense", description: "Building a connected multi-protocol ecosystem where mission-critical security and real-time telemetry feel effortless" },
-        { title: "Manifold 10 Aircraft Intelligence", description: "Equipping commercial & defense aviation fleets with real-time serial data insights" },
-        { title: "AS9100 Quality Certification", description: "Setting internationally recognized standards for aerospace and defense operational technology" },
-        { title: "Multi-Protocol BIC Platform", description: "Instant data capture, device fingerprinting, and malformed message detection for critical systems" },
-        { title: "ReActEdge Brand Identity", description: "Adaptive security visual systems and dynamic infrastructure identity" },
-        { title: "ReActEdge Visual Architecture", description: "Unified identity and next-generation design systems for critical edge solutions" },
-        { title: "ReActEdge Hardware Ecosystem", description: "Ruggedized edge intelligence and mission-critical hardware interface design" },
-        { title: "ReActEdge Operational Defense", description: "Real-time situational awareness and distributed telemetry monitoring across aerospace and tactical fleets" },
+        { title: "What to report to the board instead of alert counts", description: "Why we rank OT findings by what they would break." },
+        { title: "Post-quantum readiness for assets that run until 2045", description: "A PLC bought today may outlive the cryptography it ships with." },
+        { title: "IEC 62443 zones and conduits, from drawing to firewall rule", description: "Turning a segmentation diagram into rules operations will accept." },
+        { title: "Running an OT tabletop exercise your control room takes seriously", description: "Scenarios built from your own plant, with the people who would make the call." },
+        { title: "The vendor connection nobody closed", description: "Remote access set up for commissioning is often still open years later." },
+        { title: "Introducing CIPHER", description: "What our open-source scanner checks and how to read its results." },
     ],
 };
 
-
 export const INSIGHT: Insight = {
-    title: "ReActEdge Partners with Industry Leaders on Next-Generation Critical Infrastructure Protection Initiative",
-    date: "February 23, 2026",
+    title: "NCA OTCC-1:2022 for utility operators: what auditors ask to see",
+    date: "GUIDE · [DATE]",
     description:
-        "Security Platform Integrates with Monitoring Networks to Deliver Real-Time Threat Data for Enhanced Operational Resilience",
+        "OTCC sits on top of the Essential Cybersecurity Controls. Here is how the two fit, and the evidence that usually goes missing.",
     body: ARTICLE_BODY,
 };
 
 export const INSIGHTS_PAGE = {
-    bannerTitle: "ReAct/Insights",
+    bannerTitle: "RE/Insights",
     bannerImage: "/images/insights/insights-banner.png",
     articleImages: ["/images/insights/article-image-1.jpg", "/images/insights/article-image-2.png"],
     relatedImages: [
@@ -316,38 +312,12 @@ export const INSIGHTS_PAGE = {
         "/images/insights/gallery-07.png",
         "/images/insights/gallery-08.png",
     ],
-    additionalReadingTitle: "Additional Reading",
+    additionalReadingTitle: "Related insights.",
     additionalReading: [
-        { theme: "theme-mint", quote: "We worked with the ReActEdge team over a several month project on a complete critical infrastructure overhaul, that included new telemetry, AI protection, and code resilience.", brand: "⁘⁘ ReActEdge", tag: "OT Protection" },
-        { theme: "theme-white", quote: "ReActEdge completed a comprehensive security deployment of our critical platform. The quality of the team's work exceeded our expectations, delivering 100% operational resilience.", brand: "zelt", tag: "Edge", suffix: ".app" },
-        { theme: "theme-white", quote: "ReActEdge was engaged in developing our critical infrastructure monitoring system. Their efforts were highly satisfactory, and we were impressed with their speed and precision.", brand: "Potion", tag: "Cyber Threat" },
-        { theme: "theme-mint", quote: "I'd like to extend a heartfelt gratitude to the ReActEdge team for their exceptional support throughout the edge security rollout. Your responsiveness has been invaluable.", brand: "ESPOOT", tag: "Infrastructure" },
-        { theme: "theme-white-accent", quote: "We had a great experience working with ReActEdge on our industrial cybersecurity project. Their team brought a strong mix of creativity, technical skill and strategic thinking.", brand: "SCA", tag: "Defense Hub" },
+        { theme: "theme-mint", quote: "IEC 62443 zones and conduits, from drawing to firewall rule", brand: "GUIDE", tag: "[DATE]", suffix: "" },
+        { theme: "theme-white", quote: "The vendor connection nobody closed", brand: "PERSPECTIVE", tag: "[DATE]", suffix: "" },
+        { theme: "theme-white", quote: "Running an OT tabletop exercise your control room takes seriously", brand: "GUIDE", tag: "[DATE]", suffix: "" },
+        { theme: "theme-mint", quote: "Post-quantum readiness for assets that run until 2045", brand: "RESEARCH", tag: "[DATE]", suffix: "" },
+        { theme: "theme-white-accent", quote: "Introducing CIPHER", brand: "NEWS", tag: "[DATE]", suffix: "" },
     ],
 };
-export const CASE_QUOTES = [
-    {
-        quote: "We worked with the ReActEdge team over a several month project on a complete critical infrastructure overhaul, that included new telemetry, AI protection, and code resilience.",
-        company: "ReActEdge",
-        tag: "OT Protection",
-    },
-    {
-        quote: "ReActEdge completed a comprehensive security deployment of our critical platform. The quality of the team's work exceeded our expectations, delivering 100% operational resilience.",
-        company: "zelt.app",
-        tag: "Edge",
-    },
-    {
-        quote: "ReActEdge was engaged in developing our critical infrastructure monitoring system. Their efforts were highly satisfactory, and we were impressed with their speed and precision.",
-        company: "Potion",
-        tag: "Cyber Threat",
-    },
-    {
-        quote: "I'd like to extend a heartfelt gratitude to the ReActEdge team for their exceptional support throughout the edge security rollout. Your responsiveness has been invaluable.",
-        company: "ESPOOT",
-        tag: "Infrastructure",
-    },
-];
-
-
-
-

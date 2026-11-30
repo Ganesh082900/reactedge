@@ -614,10 +614,67 @@ html {
 .ah .ah-word-wrap { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .ah .ah-word { display: inline-block; opacity: 0; transform: translateY(110%); }
 .ah.ah-in .ah-word { animation: ah-word-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.ah .ah-sweep { display: inline-block; clip-path: inset(0 100% 0 0); opacity: 0; }
+.ah .ah-sweep { display: inline-block; clip-path: inset(0 100% 0 0); opacity: 0; padding-bottom: 0.2em; margin-bottom: -0.2em; }
 .ah.ah-in .ah-sweep { animation: ah-sweep 1.6s cubic-bezier(0.65, 0, 0.35, 1) both; }
 @keyframes ah-word-up { from { opacity: 0; transform: translateY(110%); } to { opacity: 1; transform: none; } }
-@keyframes ah-sweep { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes ah-sweep { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0% -0.2em 0); } }
 @media (prefers-reduced-motion: reduce) {
   .ah .ah-word, .ah .ah-sweep { opacity: 1; transform: none; clip-path: none; animation: none !important; }
 }
+/* ===== Reveal: scroll-in transitions ===== */
+.rv { opacity: 0; transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.rv-up { transform: translateY(60px); }
+.rv-left { transform: translateX(-80px); }
+.rv-right { transform: translateX(80px); }
+.rv-scale { transform: scale(0.94); }
+.rv.rv-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+}
+/* Company / Careers: scroll-in motion primitives */
+.ab-chars .ab-c {
+  display: inline-block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.ab-chars.is-in .ab-c { opacity: 1; }
+
+.ab-lines .ab-w {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.5em, 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ab-lines.is-in .ab-w { opacity: 1; transform: none; }
+
+.ab-rule {
+  display: block;
+  background: currentColor;
+  transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.ab-rule-x { height: 1px; width: 100%; transform: scaleX(0); transform-origin: left center; }
+.ab-rule-y { width: 1px; height: 100%; transform: scaleY(0); transform-origin: center top; }
+.ab-rule.is-in { transform: none; }
+
+.ab-fade {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ab-fade.is-in { opacity: 1; transform: none; }
+
+.ab-clip {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.ab-clip.is-in { clip-path: inset(0 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-chars .ab-c, .ab-lines .ab-w, .ab-rule, .ab-fade, .ab-clip {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
+

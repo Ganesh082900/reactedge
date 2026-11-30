@@ -6,7 +6,7 @@ import ContactSection from "@/components/sections/ContactSection";
 import useScrollAnimation from "@/hooks/useScrollAnimation";
 import StructuredData from '@/components/seo/StructuredData';
 import { generateWebPageSchema } from '@/lib/seo';
-import { SITE } from '@/content/site';
+import { SITE, CONTACT } from '@/content/site';
 
 export default function Contact() {
     useScrollAnimation();
@@ -22,7 +22,7 @@ export default function Contact() {
         <StructuredData data={webPageSchema} />
         <div className="min-h-screen flex flex-col items-center justify-center">
             <MainContent
-                text={`Get In\nTouch.`}
+                text={CONTACT.title}
                 bgColor="#F2F0E6"
                 textColor="#0A0A0F"
                 rightContent={{
@@ -40,7 +40,7 @@ export default function Contact() {
                             <polygon points="50,40 60,60 40,60" />
                         </svg>
                     ),
-                    statement: "Get in touch to secure your systems.",
+                    statement: CONTACT.statement,
                     description:
                         `${SITE.contact.phone} | ${SITE.contact.email}`.toUpperCase(),
                 }}
@@ -50,7 +50,7 @@ export default function Contact() {
                     <AnimatedHeading
                         as="p"
                         mode="words"
-                        text="Whether you're interested in learning more about our solutions, product demonstrations, partnership discussions, or joining our team, we'd be happy to help."
+                        text={CONTACT.intro}
                         className="text-[clamp(28px,4vw,64px)] leading-[1.1] font-bold tracking-[-0.02em] text-shift-dark"
                     />
                 </div>

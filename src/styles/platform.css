@@ -6,7 +6,7 @@
   --color-neutral-white: #F2F0E6;
   --color-carbon-gray: #4F4E51;
   --prem: calc(10 * 100vw / 1440);
-  font-family: 'Plus Jakarta Sans', var(--font-inter), sans-serif;
+  font-family: var(--font-plex-sans), 'IBM Plex Sans', sans-serif;
   background: var(--color-neutral-white);
   color: var(--color-carbon-gray);
   overflow-x: clip;
@@ -222,7 +222,7 @@
 }
 
 .hero-right .hero-card-desc {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: calc(1.4 * var(--prem));
   line-height: 1.55;
   color: rgba(255, 255, 255, 0.92);
@@ -379,7 +379,7 @@
 
 .features-eyebrow {
   display: block;
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2.5px;
@@ -444,7 +444,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-plex-sans), 'IBM Plex Sans', sans-serif;
   font-weight: 900;
   font-size: 14px;
   color: #111827;
@@ -600,7 +600,7 @@
 .card-corner-symbol {
   font-size: 22px;
   font-weight: 900;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-plex-sans), 'IBM Plex Sans', sans-serif;
   color: #111827;
   line-height: 1;
 }
@@ -851,7 +851,7 @@
 }
 
 .feature-desc {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: -0.24px;
@@ -975,7 +975,7 @@
 }
 
 .hiw-counter {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: -0.24px;
@@ -998,7 +998,7 @@
 }
 
 .hiw-description {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: -0.24px;
@@ -1038,7 +1038,7 @@
 }
 
 .hiw-binary {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 12px;
   letter-spacing: -0.24px;
   line-height: 1.33;
@@ -1178,7 +1178,7 @@
 
 /* Ring title labels — positioned in each ring's visible crescent area */
 .ring-title {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: -0.24px;
@@ -1266,7 +1266,7 @@
 }
 
 .hiw-label-title {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
@@ -1286,7 +1286,7 @@
 }
 
 .hiw-label-desc {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: -0.24px;
@@ -1380,7 +1380,7 @@
   border: none;
   color: #4F4E51;
   cursor: pointer;
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: -0.24px;
@@ -1486,7 +1486,7 @@
 }
 
 .asset-label {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: -0.24px;
@@ -1585,7 +1585,7 @@
 }
 
 .aside-desc-text {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: -0.24px;
@@ -1839,7 +1839,7 @@
 }
 
 .resource-item-desc {
-  font-family: var(--font-jetbrains-mono), monospace;
+  font-family: var(--font-plex-mono), 'IBM Plex Mono', monospace;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: -0.24px;

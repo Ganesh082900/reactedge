@@ -59,7 +59,7 @@ export default function MailToSection() {
             <PerspectiveGrid />
             <div className="relative mx-auto flex max-w-6xl flex-col items-center">
                 <span className="mb-8 rounded-full border-4 border-shift-blue/20 bg-shift-blue px-6 py-2 text-sm font-medium text-white">
-                    Real-time protection. Zero downtime.
+                    {SITE.cta.pill}
                 </span>
 
                 <div className="grid w-full grid-cols-1 items-center gap-8 rounded-[2rem] bg-black p-4 shadow-2xl md:grid-cols-[1fr_1.4fr] md:gap-12 md:p-6">
@@ -80,7 +80,7 @@ export default function MailToSection() {
                             {SITE.cta.heading}
                         </h2>
                         <p className="mt-5 text-base text-white/80 md:text-lg">
-                            Let&apos;s transform your operational data into actionable intelligence.
+                            {SITE.cta.text}
                         </p>
                         <Link
                             href="/contact"

@@ -1,4 +1,5 @@
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
 import { SITE } from "@/content/site";
 import { NAV_ITEMS } from "@/lib/navigation";
@@ -28,47 +29,69 @@ const SOCIALS = [
     },
 ];
 
+const LOGO_PATH = "M471.88,601.96l-74.25-74.25v85.18h-35.82v-146.34h124.26c15.23,0,27.58,12.35,27.58,27.58v30.97h-35.69v-22.73h-55l64.5,64.5c6.72,6.72,15.84,10.5,25.35,10.5h.59v35.82h-14.37c-10.18,0-19.95-4.04-27.15-11.24Z";
+
+const navLink = "text-2xl leading-tight hover:text-white transition-colors";
+
+function Group({ title, items }: { title: string; items?: { title: string; href: string }[] }) {
+    return (
+        <div>
+            <h3 className="text-2xl leading-tight">
+                {title}
+                {items && <sup className="text-[10px] ml-0.5">{items.length}</sup>}
+            </h3>
+            <ul>
+                {items?.map((c) => (
+                    <li key={c.href} className="flex items-start gap-3">
+                        <span className="font-mono text-xs mt-2 opacity-80" aria-hidden="true">&#8627;</span>
+                        <Link href={c.href} className={navLink}>{c.title}</Link>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
 export default function Footer() {
-    const linkClass = "text-sm text-white/60 hover:text-white transition-colors";
-    const groups = NAV_ITEMS.filter((i) => i.children?.length);
-    const singles = NAV_ITEMS.filter((i) => !i.children?.length);
+    const mono = "font-mono text-[10px] uppercase tracking-wider";
+    const find = (t: string) => NAV_ITEMS.find((i) => i.title === t);
+    const platform = find("Platform");
+    const solutions = find("Solutions");
+    const about = find("About");
+    const extras = ["Insights", "Contact"].map(find).filter(Boolean) as NonNullable<ReturnType<typeof find>>[];
+    const legal = find("Legal")?.children ?? [];
 
     return (
-        <footer className="relative overflow-hidden bg-black text-white">
-            <div className="mx-auto w-full max-w-7xl px-6 md:px-12 lg:px-16 pt-16 pb-10">
-                <div className="grid grid-cols-1 lg:grid-cols-[minmax(240px,1fr)_3fr] gap-12 lg:gap-16">
-                    <div className="space-y-8">
-                        <div className="space-y-4">
-                            <Link href="/" className="inline-block" aria-label={SITE.name}>
-                                <Image
-                                    src="/images/brand/logo-primary.svg"
-                                    alt="ReActEdge Logo"
-                                    width={1626}
-                                    height={1080}
-                                    className="h-auto w-80 max-w-none -ml-[75px] -my-16 brightness-0 invert"
-                                />
-                            </Link>
-                            <p className="text-sm text-white/60 max-w-xs">{SITE.tagline}</p>
-                            <div className="flex items-center gap-4">
-                                {SOCIALS.map((s) => (
-                                    <a
-                                        key={s.name}
-                                        href={s.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={s.name}
-                                        className="text-white/50 hover:text-white transition-colors"
-                                    >
-                                        <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
-                                            <path d={s.path} />
-                                        </svg>
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
+        <footer id="site-footer" className="bg-shift-blue text-shift-white">
+            <div className="px-4 md:px-8 pt-3 pb-8 flex items-start justify-between gap-6">
+              
+            </div>
 
+            <div className="mx-4 md:mx-8 rounded-md bg-shift-dark text-shift-orange p-6 md:p-10 lg:px-10 flex flex-col">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+                    <Link href="/" aria-label={SITE.name} className="block w-8 h-8">
+                        <svg viewBox="360 460 160 160" fill="currentColor" className="w-8 h-8" aria-hidden="true">
+                            <path d={LOGO_PATH} />
+                        </svg>
+                    </Link>
+                    {platform && (
+                        <Link href={platform.href ?? "/"} className={navLink}>{platform.title}</Link>
+                    )}
+                    {solutions && <Group title={solutions.title} items={solutions.children} />}
+                    {about && (
                         <div>
-                            <h3 className="text-lg font-semibold mb-4">Get AI Summaries</h3>
+                            <Group title={about.title} items={about.children} />
+                            {extras.map((e) => (
+                                <Link key={e.title} href={e.href ?? "/"} className={`${navLink} block`}>{e.title}</Link>
+                            ))}
+                        </div>
+                    )}
+                </div>
+
+                <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+                    <div className="space-y-5">
+                        <div>
+                            <p className={`${mono} mb-2`}>Get AI Summaries</p>
                             <div className="flex items-center gap-3">
                                 {AI_LINKS.map((a) => (
                                     <a
@@ -78,7 +101,7 @@ export default function Footer() {
                                         rel="noopener noreferrer"
                                         aria-label={`Summarize ${SITE.name} with ${a.name}`}
                                         title={a.name}
-                                        className="flex h-8 w-8 items-center justify-center rounded-md bg-white/15 text-sm font-bold text-white hover:bg-white/30 transition-colors"
+                                        className="flex h-8 w-8 items-center justify-center rounded-md bg-white/15 hover:bg-white/30 transition-colors"
                                     >
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img src={a.icon} alt="" className="h-4 w-4" />
@@ -86,64 +109,39 @@ export default function Footer() {
                                 ))}
                             </div>
                         </div>
-
-                        <div className="text-sm text-white/60 space-y-1">
-                            <p>{SITE.contact.phone}</p>
-                            <a href={`mailto:${SITE.contact.email}`} className="hover:text-white transition-colors">
-                                {SITE.contact.email}
-                            </a>
-                            {SITE.contact.address.map((line) => (
-                                <p key={line}>{line}</p>
+                        <div className="flex items-center gap-4">
+                            {SOCIALS.map((s) => (
+                                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} className="hover:text-white transition-colors">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true"><path d={s.path} /></svg>
+                                </a>
                             ))}
-                            <p>{SITE.contact.regions}</p>
                         </div>
                     </div>
-
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 content-start">
-                        {groups.map((group) => (
-                            <div key={group.title}>
-                                <h3 className="text-base font-semibold mb-4">{group.title}</h3>
-                                <ul className="space-y-3">
-                                    {group.children!.map((child) => (
-                                        <li key={child.href}>
-                                            <Link href={child.href} className={linkClass}>
-                                                {child.title}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
+                    <div />
+                    <p className={`${mono} max-w-[14rem]`}>{SITE.footerTagline}</p>
+                    <div className={`${mono} space-y-1`}>
+                        <p>{SITE.contact.phone}</p>
+                        <a href={`mailto:${SITE.contact.email}`} className="block hover:text-white">{SITE.contact.email}</a>
+                        {SITE.contact.address.map((line) => (
+                            <p key={line}>{line}</p>
                         ))}
-                        <div>
-                            <h3 className="text-base font-semibold mb-4">Explore</h3>
-                            <ul className="space-y-3">
-                                {singles.map((item) => (
-                                    <li key={item.title}>
-                                        <Link href={item.href ?? "/"} className={linkClass}>
-                                            {item.title}
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                        <p>{SITE.contact.regions}</p>
                     </div>
                 </div>
 
-                <div className="mt-16 flex flex-col md:flex-row justify-between gap-2 text-xs text-white/40">
-                    <p>© {SITE.year} {SITE.legalName}</p>
-                    <p>{SITE.footerTagline}</p>
-                </div>
-            </div>
-
-            <div className="bg-shift-white">
-              <div className="mx-auto w-full max-w-7xl px-6 md:px-12 lg:px-16 py-8">
                 <div
                     aria-hidden="true"
-                    className="select-none pointer-events-none text-center font-bold leading-none tracking-tighter text-shift-dark/10 whitespace-nowrap text-[clamp(2.5rem,13vw,10rem)]"
+                    className="select-none mt-10 text-center font-bold leading-[0.85] tracking-tighter whitespace-nowrap text-[clamp(3rem,17vw,16rem)]"
                 >
                     {SITE.name}
                 </div>
-              </div>
+            </div>
+
+            <div className={`${mono} px-4 md:px-8 py-3 grid grid-cols-2 lg:grid-cols-4 gap-2`}>
+                <p>&copy; {SITE.year} {SITE.legalName}</p>
+                {legal.map((l) => (
+                    <Link key={l.href} href={l.href} className="hover:underline">{l.title}</Link>
+                ))}
             </div>
         </footer>
     );

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { NAV_ITEMS, getNavCount } from "@/lib/navigation";
 import Link from "next/link";
-import useMenuAnimation from "@/hooks/useMenuAnimation";
 
 export default function MenuOverlay({
     open,
@@ -12,22 +11,12 @@ export default function MenuOverlay({
     open: boolean;
     setOpen: (v: boolean) => void;
 }) {
-    useMenuAnimation(open);
-
-    const [activeIndex, setActiveIndex] = useState<number | null>(null);
-
-    const handleToggle = (index: number, hasChildren: boolean) => {
-        if (!hasChildren) return;
-        setActiveIndex(activeIndex === index ? null : index);
-    };
+    const [expanded, setExpanded] = useState<string | null>(null);
 
     useEffect(() => {
         if (!open) return;
         const onKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") {
-                setActiveIndex(null);
-                setOpen(false);
-            }
+            if (e.key === "Escape") setOpen(false);
         };
         const prev = document.body.style.overflow;
         document.body.style.overflow = "hidden";
@@ -38,116 +27,82 @@ export default function MenuOverlay({
         };
     }, [open, setOpen]);
 
-    const handleClose = () => {
-        setActiveIndex(null);
-        setOpen(false);
-    };
+    const handleClose = () => setOpen(false);
+    const itemClass = "block text-5xl sm:text-6xl font-medium tracking-[-0.03em] leading-[0.95] hover:text-shift-blue transition-colors";
 
     return (
         <div
-            className={`fixed inset-0 z-50 transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0 pointer-events-none"
-                }`}
+            className={`fixed inset-0 z-50 transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0 pointer-events-none"}`}
         >
-            {/* BACKDROP */}
-            <div
-                className="absolute inset-0 bg-black/30 backdrop-blur-md"
-                onClick={handleClose}
-            />
+            <div className="absolute inset-0 bg-black/30 backdrop-blur-md" onClick={handleClose} />
 
-            {/* PANEL */}
             <div
-                className={`absolute right-0  max-h-[calc(100dvh-7rem)] flex flex-col overflow-hidden w-[calc(100%-1rem)] md:w-[480px] rounded-l-xl shadow-2xl bg-[#F5F7FA] text-black p-6 sm:p-8
-        transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]
-        ${open ? "translate-x-0 scale-100" : "translate-x-full scale-95 origin-right"}`}
+                className={`absolute top-4 right-4 w-[calc(100%-2rem)] sm:w-[500px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-md bg-shift-ice text-shift-dark px-8 pt-6 pb-10 shadow-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+                transform transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]
+                ${open ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0"}`}
             >
-                {/* CLOSE */}
-                <div className="flex justify-end mb-6 sm:mb-8 shrink-0">
+                <div className="flex justify-end">
                     <button
                         onClick={handleClose}
-                        className="text-xs uppercase tracking-[0.2em]"
+                        className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider"
                     >
-                        ✕ Close
+                        <span aria-hidden="true">&#10005;</span> Close
                     </button>
                 </div>
 
-                {/* NAV */}
-                <nav className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden space-y-5 sm:space-y-6 pb-2">
-                    {NAV_ITEMS.map((item, index) => {
-                        const isOpen = activeIndex === index;
-
-                        return (
-                            <div key={index}>
-
-                                {/* PARENT */}
-                                <div
-                                    onClick={() =>
-                                        item.children
-                                            ? handleToggle(index, true)
-                                            : handleClose()
-                                    }
-                                    className="flex justify-between items-center cursor-pointer"
+                <nav className="mt-16">
+                    {NAV_ITEMS.map((item) => (
+                        <div key={item.title}>
+                            {item.href && !item.children ? (
+                                <Link href={item.href} onClick={handleClose} className={itemClass}>
+                                    {item.title}
+                                </Link>
+                            ) : (
+                                <button
+                                    type="button"
+                                    onClick={() => setExpanded(expanded === item.title ? null : item.title)}
+                                    aria-expanded={expanded === item.title}
+                                    className={`${itemClass} text-left`}
                                 >
-                                    <div className="text-4xl sm:text-5xl font-semibold tracking-tight">
-                                        {item.href && !item.children ? (
-                                            <Link href={item.href}>{item.title}</Link>
-                                        ) : (
-                                            <span>{item.title}</span>
-                                        )}
+                                    {item.title}
+                                    <sup className="ml-1 align-super text-base font-normal">{getNavCount(item)}</sup>
+                                </button>
+                            )}
 
-                                        {getNavCount(item) > 0 && (
-                                            <sup className="text-base opacity-50 ml-1">
-                                                {getNavCount(item)}
-                                            </sup>
-                                        )}
-                                    </div>
-
-                                    {/* ARROW */}
-                                    {item.children && (
-                                        <span
-                                            className={`transition-transform duration-300 ${isOpen ? "rotate-90" : ""
-                                                }`}
-                                        >
-                                            →
-                                        </span>
-                                    )}
-                                </div>
-
-                                {/* CHILDREN */}
+                            {item.children && (
                                 <div
-                                    className={`grid transition-[grid-template-rows,margin] duration-500 ${isOpen ? "grid-rows-[1fr] mt-5" : "grid-rows-[0fr]"}`}
+                                    className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                                        expanded === item.title ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                                    }`}
                                 >
-                                    {item.children && (
-                                        <ul className="space-y-4 text-lg overflow-hidden min-h-0">
-                                            {item.children.map((child, i) => (
-                                                <li key={i}>
-                                                    <Link
-                                                        href={child.href}
-                                                        onClick={handleClose} // ✅ CLOSE ON CLICK
-                                                        className="flex items-center gap-3 hover:opacity-60 transition"
-                                                    >
-                                                        <svg
-                                                            width="16"
-                                                            height="16"
-                                                            viewBox="0 0 24 24"
-                                                            fill="none"
-                                                            stroke="currentColor"
-                                                        >
-                                                            <path
-                                                                d="M5 12h14M13 6l6 6-6 6"
-                                                                strokeWidth="2"
-                                                            />
-                                                        </svg>
-                                                        {child.title}
-                                                    </Link>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
+                                    <ul className="overflow-hidden">
+                                        <li className="h-2" aria-hidden="true" />
+                                        {item.children.map((child, i) => (
+                                            <li
+                                                key={child.href}
+                                                className="flex items-start gap-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                                                style={{
+                                                    transform: expanded === item.title ? "translateY(0)" : "translateY(-8px)",
+                                                    transitionDelay: expanded === item.title ? `${i * 60}ms` : "0ms",
+                                                }}
+                                            >
+                                                <span className="mt-1 font-mono text-sm" aria-hidden="true">&#8627;</span>
+                                                <Link
+                                                    href={child.href}
+                                                    onClick={handleClose}
+                                                    tabIndex={expanded === item.title ? 0 : -1}
+                                                    className="text-2xl tracking-[-0.02em] leading-snug hover:text-shift-orange transition-colors"
+                                                >
+                                                    {child.title}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                        <li className="h-2" aria-hidden="true" />
+                                    </ul>
                                 </div>
-
-                            </div>
-                        );
-                    })}
+                            )}
+                        </div>
+                    ))}
                 </nav>
             </div>
         </div>
